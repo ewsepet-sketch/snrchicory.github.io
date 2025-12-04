@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Информация о ChicorySnr</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Фоновое изображение с эффектом */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://yapx.ru/album/cQqjV');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: fadeInImage 3s ease-out forwards;
+        }
+        
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0%,
+                rgba(0, 0, 0, 0.3) 20%,
+                rgba(0, 0, 0, 0.6) 40%,
+                rgba(0, 0, 0, 0.8) 60%,
+                rgba(0, 0, 0, 0.95) 80%,
+                rgba(0, 0, 0, 1) 100%
+            );
+        }
+        
+        /* Векторные круги поверх изображения */
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            opacity: 0.6;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(22, 162, 31, 0.15), rgba(0, 77, 50, 0.08));
+            opacity: 0.5;
+            animation: float 20s infinite linear;
+        }
+        
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 15%;
+            left: 5%;
+            animation-duration: 25s;
+            background: radial-gradient(circle, rgba(119, 187, 65, 0.12), rgba(0, 77, 50, 0.05));
+        }
+        
+        .circle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 65%;
+            right: 10%;
+            animation-duration: 20s;
+            animation-delay: -5s;
+            background: radial-gradient(circle, rgba(22, 162, 31, 0.14), rgba(0, 77, 50, 0.06));
+        }
+        
+        .circle:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            bottom: 25%;
+            left: 15%;
+            animation-duration: 30s;
+            animation-delay: -10s;
+            background: radial-gradient(circle, rgba(119, 187, 65, 0.1), rgba(0, 77, 50, 0.04));
+        }
+        
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 25%;
+            right: 20%;
+            animation-duration: 18s;
+            animation-delay: -7s;
+            background: radial-gradient(circle, rgba(22, 162, 31, 0.12), rgba(0, 77, 50, 0.05));
+        }
+        
+        .circle:nth-child(5) {
+            width: 250px;
+            height: 250px;
+            bottom: 15%;
+            right: 5%;
+            animation-duration: 35s;
+            animation-delay: -15s;
+            background: radial-gradient(circle, rgba(0, 77, 50, 0.13), rgba(22, 162, 31, 0.05));
+        }
+        
+        .circle:nth-child(6) {
+            width: 180px;
+            height: 180px;
+            top: 45%;
+            left: -5%;
+            animation-duration: 22s;
+            animation-delay: -3s;
+            background: radial-gradient(circle, rgba(119, 187, 65, 0.09), rgba(0, 77, 50, 0.04));
+        }
+        
+        .circle:nth-child(7) {
+            width: 120px;
+            height: 120px;
+            top: 75%;
+            left: 30%;
+            animation-duration: 28s;
+            animation-delay: -12s;
+            background: radial-gradient(circle, rgba(22, 162, 31, 0.16), rgba(119, 187, 65, 0.06));
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10px, 15px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-5px, 20px) rotate(180deg);
+            }
+            75% {
+                transform: translate(15px, -10px) rotate(270deg);
+            }
+        }
+        
+        @keyframes fadeInImage {
+            0% {
+                opacity: 0;
+                transform: scale(1.1);
+                filter: blur(10px) brightness(0.8);
+            }
+            100% {
+                opacity: 0.4;
+                transform: scale(1);
+                filter: blur(0) brightness(0.7);
+            }
+        }
+        
+        /* Основной контент */
+        .main-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            background: linear-gradient(90deg, #004d32, #16a21f, #77bb41, #16a21f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 0 10px;
+            text-shadow: 0 0 20px rgba(0, 77, 50, 0.3);
+        }
+        
+        .header p {
+            color: #77bb41;
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        /* Карточки с информацией */
+        .card {
+            background: rgba(10, 20, 10, 0.85);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 22px 0;
+            border-left: 4px solid #16a21f;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(22, 162, 31, 0.15);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(22, 162, 31, 0.2);
+            border-left: 4px solid #77bb41;
+            background: rgba(15, 25, 15, 0.9);
+        }
+        
+        .label {
+            color: #77bb41;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+        
+        .value {
+            color: #fff;
+            font-size: 1.25em;
+            display: block;
+            line-height: 1.5;
+        }
+        
+        .link-text {
+            color: #77bb41;
+            font-weight: 600;
+            display: inline-block;
+            padding: 5px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px dashed rgba(119, 187, 65, 0.4);
+            position: relative;
+        }
+        
+        .link-text:hover {
+            color: #a3e072;
+            transform: scale(1.03);
+            border-bottom: 1px solid #a3e072;
+        }
+        
+        .link-text::after {
+            content: '↗';
+            font-size: 0.8em;
+            margin-left: 5px;
+            opacity: 0.7;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 50px;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .social-btn {
+            background: rgba(0, 77, 50, 0.35);
+            padding: 12px 25px;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid rgba(22, 162, 31, 0.25);
+            transition: all 0.4s;
+            color: #77bb41;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            min-width: 160px;
+            font-size: 1.05em;
+        }
+        
+        .social-btn:hover {
+            background: rgba(22, 162, 31, 0.35);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(22, 162, 31, 0.25);
+            color: #a3e072;
+            border-color: rgba(119, 187, 65, 0.4);
+        }
+        
+        .server-link {
+            color: #77bb41;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 1px dashed rgba(119, 187, 65, 0.4);
+            padding: 2px 0;
+            margin-left: 10px;
+        }
+        
+        .server-link:hover {
+            color: #a3e072;
+            border-bottom: 1px solid #a3e072;
+        }
+        
+        .hint {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: 8px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(119, 187, 65, 0.1);
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 30px 15px 40px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+                padding: 0 5px;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .social-btn {
+                width: 100%;
+                min-width: auto;
+                padding: 14px 20px;
+            }
+            
+            .card {
+                padding: 20px;
+                margin: 18px 0;
+            }
+            
+            .circle {
+                opacity: 0.3;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .card {
+                padding: 18px;
+            }
+            
+            .value {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <!-- Фоновое изображение с эффектом -->
+    <div class="background-container">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+    
+    <!-- Векторные круги поверх изображения -->
+    <div class="bg-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Информация обо мне и ссылки</h1>
+            <p>Контакты ChicorySnr</p>
+        </div>
+        
+        <div class="card">
+            <span class="label">Discord:</span>
+            <span class="value">chicsnr</span>
+        </div>
+        
+        <div class="card">
+            <span class="label">Telegram:</span>
+            <span class="value">@ChicorySnr</span>
+        </div>
+        
+        <div class="card">
+            <span class="label">Minecraft ник:</span>
+            <span class="value">Snr_Chicory</span>
+        </div>
+        
+        <div class="card">
+            <span class="label">Сервер на котором я играю:</span>
+            <span class="value">
+                Pepeland 
+                <a href="https://pepeland.net/" target="_blank" class="server-link">(сайт сервера)</a>
+            </span>
+        </div>
+        
+        <div class="card">
+            <span class="label">Мой проект:</span>
+            <span class="value">ПепеЦтэк</span>
+        </div>
+        
+        <div class="card">
+            <span class="label">YouTube канал:</span>
+            <span class="value">
+                <span class="link-text" onclick="window.open('https://www.youtube.com/@snrchicory17/videos', '_blank')">
+                    Цикорий
+                </span>
+            </span>
+            <div class="hint">Кликните для перехода на YouTube канал</div>
+        </div>
+        
+        <div class="card">
+            <span class="label">Telegram канал:</span>
+            <span class="value">
+                <span class="link-text" onclick="window.open('https://t.me/chicoryinfo', '_blank')">
+                    Chicory info channel
+                </span>
+            </span>
+            <div class="hint">Кликните для перехода в Telegram канал</div>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.youtube.com/@snrchicory17/videos" target="_blank" class="social-btn">YouTube канал</a>
+            <a href="https://t.me/chicoryinfo" target="_blank" class="social-btn">Telegram Канал</a>
+            <a href="https://t.me/ChicorySnr" target="_blank" class="social-btn">Telegram (личный)</a>
+            <a href="https://pepeland.net/" target="_blank" class="social-btn">Сайт Pepeland</a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 ChicorySnr. Все права защищены.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainContent = document.querySelector('.main-content');
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'translateY(20px)';
+            mainContent.style.transition = 'opacity 1s ease, transform 1s ease';
+            
+            setTimeout(() => {
+                mainContent.style.opacity = '1';
+                mainContent.style.transform = 'translateY(0)';
+            }, 800);
+            const bgCircles = document.querySelector('.bg-circles');
+            const colors = [
+                'rgba(0, 77, 50, 0.12)',
+                'rgba(22, 162, 31, 0.1)',
+                'rgba(119, 187, 65, 0.08)',
+                'rgba(22, 162, 31, 0.06)'
+            ];
+            for (let i = 0; i < 4; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                const size = Math.random() * 150 + 70;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 25 + 20;
+                const delay = Math.random() * -25;
+                const colorIndex = Math.floor(Math.random() * colors.length);
+                
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                circle.style.top = `${posY}%`;
+                circle.style.left = `${posX}%`;
+                circle.style.animationDuration = `${duration}s`;
+                circle.style.animationDelay = `${delay}s`;
+                circle.style.background = `radial-gradient(circle, ${colors[colorIndex]}, transparent)`;
+                circle.style.opacity = `${Math.random() * 0.2 + 0.1}`;
+                
+                bgCircles.appendChild(circle);
+            }
+            
+            const linkTexts = document.querySelectorAll('.link-text');
+            linkTexts.forEach(link => {
+                link.title = "Кликните для перехода";
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const bgImage = document.querySelector('.bg-image');
+                bgImage.style.transform = `scale(${1 + scrolled * 0.0002}) translateY(${scrolled * 0.1}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
